@@ -80,8 +80,8 @@
     return '<div class="breadcrumbs">'+link('accueil','← Sommaire')+
       (routes.has(back)&&back!==route?' · <a href="#'+back+'" data-return-question="'+
         esc(history.state.question||'')+'">Revenir à ma question</a>':'')+'</div>'+
-      head('Cours · Bloc '+(index+1)+' sur 5',b.title,b.question)+
-      '<div class="columns"><div>'+panel(b.lessonTitle,b.lesson)+panel('Exemple résolu',b.example)+'</div><aside>'+
+      head('Cours · Bloc '+(index+1)+' sur 5',b.title,b.question).replace('</h1>',`</h1><emlv-formule cle="c1-etats/${b.id}"></emlv-formule>`)+
+      '<div class="columns"><div>'+panel(b.lessonTitle,b.lesson)+panel('Exemple résolu',`<emlv-ecritures cle="c1-etats/${b.id}"></emlv-ecritures>`+b.example+`<emlv-scene cle="c1-etats/${b.id}"></emlv-scene>`)+'</div><aside>'+
       panel('À votre tour','<p>'+b.short+'</p><div class="actions">'+link('activite/'+b.id,'Ouvrir l’activité','button primary')+'</div>','tinted')+
       panel('Cadre des exemples','<p class="meta">'+C.caseNote+'</p>','sand')+'</aside></div>'+
       '<div class="footnav">'+(index?link('cours/'+C.blocks[index-1].id,'← Cours précédent'):link('accueil','← Accueil'))+
@@ -129,7 +129,7 @@
     const status=done?'Bloc consolidé localement':show&&required?'Micro-transfert à réussir':'Activité en cours';
     const evaluation=evaluations[b.id];
     return '<div class="breadcrumbs">'+link('accueil','← Sommaire')+' · '+lessonLink(b.id,'Cours du bloc')+'</div>'+
-      head('Activité · Bloc '+(index+1)+' sur 5',b.title,b.question)+'<div class="columns"><div>'+
+      head('Activité · Bloc '+(index+1)+' sur 5',b.title,b.question).replace('</h1>',`</h1><emlv-formule cle="c1-etats/${b.id}"></emlv-formule>`)+'<div class="columns"><div>'+
       panel('À vous de jouer',question(exercise,'practice'))+
       (show?'<div id="transfer">'+panel('Micro-transfert','<p class="meta">'+(required?'Appliquez le raisonnement dans ce nouveau cas pour consolider le bloc.':'Essayez la méthode dans un autre cas.')+'</p>'+question(transfer,'transfer'),'tinted')+'</div>':'')+
       (evaluation?'<div id="evaluation">'+panel('Évaluation du bloc','<p>Après l’activité, répondez aux quatre questions dans Google Forms. Après l’envoi, sélectionnez « Afficher les résultats » pour lire votre note et les corrections.</p>'+external(esc(evaluation),'Ouvrir le quiz du bloc','button primary'),'tinted')+'</div>':'')+
