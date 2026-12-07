@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  window.EMLVNommer('c1-etats',window.EMLVContent.blocks);
   const C=window.EMLVContent, M=window.EMLVModel;
   const main=document.querySelector('main');
   const dialog=document.querySelector('#definition');
